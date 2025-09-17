@@ -3,13 +3,26 @@ import { SelectedPage, type CommonProps } from "../types/types"
 import ContactUsPageGraphic from "../assets/ContactUsPageGraphic.png"
 import { motion } from "framer-motion"
 import toast from "react-hot-toast"
+import { useState } from "react"
 
 
 
 
 const ContactUs = ({setSelectedPage}:CommonProps) => {
+    const[email,setEmail] = useState("")
+    const [error,setError] = useState("")
+
+
    const handleSubmit = (e:React.FormEvent)=>{
     e.preventDefault();
+
+    const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+    if(!emailPattern.test(email)){
+      setError("Please enter a valid email address")
+      return
+    }
+
+    setError("")
     toast.success("Message Sent Successfully!")
    }
 
@@ -33,7 +46,8 @@ const ContactUs = ({setSelectedPage}:CommonProps) => {
     {/* Form */}
     <form onSubmit={handleSubmit} className="flex w-full flex-col gap-5 min-[1060px]:w-1/2">
      <input type="text" placeholder="Name" className="rounded-lg bg-red-100 py-3 px-5 placeholder-gray-600" required />
-     <input type="text" placeholder="email" className="rounded-lg bg-red-100 py-3 px-5 placeholder-gray-600" required />
+     <input type="email" value={email} onChange={(e)=>setEmail(e.target.value)} placeholder="email" className="rounded-lg bg-red-100 py-3 px-5 placeholder-gray-600" required />
+     {error && <p className="text-red-600 text-sm">{error}</p>} 
      <textarea placeholder="Message" rows={4} className="rounded-lg bg-red-100 px-5 py-3 placeholder-gray-600" required/>
 
     <button type="submit" className="rounded-xl bg-yellow-400 px-5 py-3 font-montserrat text-black transition duration-300 hover:bg-yellow-500">Submit</button>
